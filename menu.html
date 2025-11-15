@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bedouin Hostel — Menu</title>
+<style>
+  /* Page + print sizing */
+  :root{
+    --teal:#2E8C8F;
+    --sand:#efe1c8; /* light sand - for background */
+    --accent:#E9D5B0; /* lighter sand for rules */
+    --text:#2b2b2b;
+    --max-width:800px; /* approx A4 portrait visual width */
+  }
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--sand);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page {
+    width:100%;
+    max-width:var(--max-width);
+    margin:18px auto;
+    padding:18px 22px;
+    box-sizing:border-box;
+    background:linear-gradient(#fff0 0,#fff0 0);
+  }
+
+  /* header / logo */
+  header {
+    text-align:center;
+    margin-bottom:6px;
+  }
+  header img{
+    width:120px;              /* small logo per your instruction */
+    height:auto;
+    display:block;
+    margin:0 auto 6px;
+  }
+  .menu-title{
+    font-weight:700;
+    color:var(--teal);
+    letter-spacing:2px;
+    font-size:18px;
+    margin-bottom:6px;
+  }
+
+  /* layout grid */
+  .grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:22px 26px;
+  }
+
+  /* section title */
+  .section {
+    break-inside:avoid;
+  }
+  .section h2{
+    margin:6px 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size:18px;
+    color:var(--teal);
+    text-transform:capitalize; /* major headings capitalized */
+    letter-spacing:0.6px;
+  }
+  .rule {
+    height:2px;
+    background:var(--accent);
+    width:60%;
+    margin:6px 0 10px;
+  }
+
+  /* list items: name left, price right */
+  .item {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+    font-size:13px;      /* slightly small for compactness */
+    line-height:1.25;
+    margin:6px 0;
+  }
+  .item .name {
+    flex:1 1 auto;
+    color:var(--text);
+  }
+  .item .price {
+    flex:0 0 60px;
+    text-align:right;
+    font-weight:600;
+    color:var(--text);
+  }
+  .sub {
+    display:block;
+    font-size:12px;
+    color:#333;
+    margin-top:4px;
+    margin-left:2px;
+  }
+  /* section subtitle style (for breakfast item titles etc) */
+  .strong {
+    font-weight:700;
+    color:#0f0f0f;
+  }
+
+  /* small footer */
+  footer {
+    margin-top:12px;
+    text-align:center;
+    font-size:11px;
+    color:#6b4f3a;
+  }
+
+  /* Print tweaks to ensure A4 sizing and no margins */
+  @media print {
+    body { background: white; }
+    .page { box-shadow:none; margin:0; padding:16mm; max-width:100%; }
+  }
+
+  /* responsive for narrow screens */
+  @media (max-width:640px){
+    .grid { grid-template-columns:1fr; }
+    header img { width:100px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page" role="main" aria-labelledby="menu-title">
+    <header>
+      <!-- Put the logo file named logo.jpg in same folder or change path -->
+      <img src="logo.jpg" alt="Bedouin Hostel logo" />
+      <div class="menu-title" id="menu-title">MENU</div>
+      <div style="height:6px;background:var(--accent);width:100%;margin:6px auto 0;"></div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT COLUMN -->
+      <section class="section" aria-labelledby="breakfast">
+        <h2 id="breakfast">Breakfast</h2>
+        <div class="rule" aria-hidden="true"></div>
+
+        <div class="item">
+          <div class="name"><span class="strong">Beduin Breakfast</span><span class="sub">Megalgal · Liver · Hummus · Mesamin with honey and cream (Fateer / Butter Bread)</span></div>
+          <div class="price">250</div>
+        </div>
+
+        <div class="item">
+          <div class="name"><span class="strong">Mediterranean Breakfast</span><span class="sub">Foul (fava beans) · Falafel · Feta cheese · Eggplants</span></div>
+          <div class="price">130</div>
+        </div>
+
+        <div class="item">
+          <div class="name"><span class="strong">English Breakfast</span><span class="sub">Eggs (scrambled / sunny side up / omelette) · Beef sausage · Cheddar cheese · Jam · Toast</span></div>
+          <div class="price">190</div>
+        </div>
+
+        <hr style="border:none;height:1px;background:var(--accent);margin:10px 0;">
+
+        <h2 style="margin-top:6px;">Appetizers</h2>
+        <div class="rule" aria-hidden="true"></div>
+
+        <div class="item"><div class="name">Hummus</div><div class="price">50</div></div>
+        <div class="item"><div class="name">Hummus Fattah</div><div class="price">65</div></div>
+        <div class="item"><div class="name">Beef Hummus</div><div class="price">75</div></div>
+        <div class="item"><div class="name">Beef Sambousek</div><div class="price">60</div></div>
+        <div class="item"><div class="name">Potato Sambousek</div><div class="price">40</div></div>
+        <div class="item"><div class="name">Cheese Sambousek</div><div class="price">50</div></div>
+        <div class="item"><div class="name">Babaganoush</div><div class="price">50</div></div>
+        <div class="item"><div class="name">French Fries</div><div class="price">35</div></div>
+        <div class="item"><div class="name">Fried Calamari</div><div class="price">80</div></div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section class="section" aria-labelledby="entrees">
+        <h2 id="entrees">Entrees</h2>
+        <div class="rule" aria-hidden="true"></div>
+
+        <div class="item">
+          <div class="name"><span class="strong">Saudi Kabsa</span><span class="sub">Beef · Chicken · Lamb</span></div>
+          <div class="price">200 / 165 / 250</div>
+        </div>
+
+        <div class="item">
+          <div class="name"><span class="strong">Mandi El Yemen</span><span class="sub">Chicken · Lamb</span></div>
+          <div class="price">180 / 250</div>
+        </div>
+
+        <div class="item"><div class="name"><span class="strong">Egyptian Fettah</span><span class="sub">with Beef Soup</span></div><div class="price">220</div></div>
+
+        <div class="item"><div class="name"><span class="strong">Palestinian Chicken Musakhan</span></div><div class="price">180</div></div>
+
+        <div class="item"><div class="name"><span class="strong">Omani Sayadeya</span><span class="sub">Fish of the day</span></div><div class="price">240</div></div>
+
+        <hr style="border:none;height:1px;background:var(--accent);margin:10px 0;">
+
+        <h2 style="margin-top:6px;">Salads</h2>
+        <div class="rule" aria-hidden="true"></div>
+
+        <div class="item"><div class="name">Lebanese Fattoush</div><div class="price">100</div></div>
+        <div class="item"><div class="name">Tunisian Grilled Salad</div><div class="price">100</div></div>
+        <div class="item"><div class="name">Greek Salad</div><div class="price">100</div></div>
+        <div class="item"><div class="name">Caesar Salad</div><div class="price">100</div></div>
+
+        <div class="item"><div class="name">Add chicken</div><div class="price">70</div></div>
+        <div class="item"><div class="name">Add steak</div><div class="price">120</div></div>
+
+        <hr style="border:none;height:1px;background:var(--accent);margin:10px 0;">
+
+        <h2 style="margin-top:6px;">Desserts</h2>
+        <div class="rule" aria-hidden="true"></div>
+
+        <div class="item"><div class="name">Konafa</div><div class="price">150</div></div>
+        <div class="item"><div class="name">Masoub</div><div class="price">150</div></div>
+        <div class="item"><div class="name">Areekah</div><div class="price">150</div></div>
+      </section>
+    </main>
+
+    <footer>
+      Bedouin Hostel · Dahab, Egypt · @bedouin.dar
+    </footer>
+  </div>
+</body>
+</html>
